@@ -1,0 +1,24 @@
+{
+  "num_cores": 4,
+  "frequency": {
+    "default_ghz": 2.5,
+    "per_core_ghz": {
+      "0": 2.0,
+      "1": 2.0,
+      "2": 2.0,
+      "3": 2.0
+    }
+  },
+
+  "memory": {
+    "load_base": 10,
+    "load_per_line": 10,
+    "store_base": 8,
+    "store_per_line": 12,
+    "queue_penalty": 5
+  },
+
+  "compute": {
+    "per_tile": 25
+  }
+}
