@@ -23,14 +23,12 @@
       { "op": "matmul_oproj_partial", "in0_size": 2048, "in1_size": 4096, "out_size": 8192 },
       
       { "op": "sync", "sync_id": 100 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 200 },
 
       { "op": "matmul_upproj_col_tp",   "in0_size": 8192, "in1_size": 4096,  "out_size": 8192 },
       { "op": "matmul_dwnproj_partial", "in0_size": 8192, "in1_size": 16384, "out_size": 8192 },
 
       { "op": "sync", "sync_id": 300 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 400 }
     ],
 
@@ -44,14 +42,12 @@
       { "op": "matmul_oproj_partial", "in0_size": 2048, "in1_size": 4096, "out_size": 8192 },
       
       { "op": "sync", "sync_id": 100 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 200 },
 
       { "op": "matmul_upproj_col_tp",   "in0_size": 8192, "in1_size": 4096,  "out_size": 8192 },
       { "op": "matmul_dwnproj_partial", "in0_size": 8192, "in1_size": 16384, "out_size": 8192 },
 
       { "op": "sync", "sync_id": 300 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 400 }
     ],
 
@@ -65,14 +61,12 @@
       { "op": "matmul_oproj_partial", "in0_size": 2048, "in1_size": 4096, "out_size": 8192 },
       
       { "op": "sync", "sync_id": 100 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 200 },
 
       { "op": "matmul_upproj_col_tp",   "in0_size": 8192, "in1_size": 4096,  "out_size": 8192 },
       { "op": "matmul_dwnproj_partial", "in0_size": 8192, "in1_size": 16384, "out_size": 8192 },
 
       { "op": "sync", "sync_id": 300 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 400 }
     ],
 
@@ -86,14 +80,12 @@
       { "op": "matmul_oproj_partial", "in0_size": 2048, "in1_size": 4096, "out_size": 8192 },
       
       { "op": "sync", "sync_id": 100 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 200 },
 
       { "op": "matmul_upproj_col_tp",   "in0_size": 8192, "in1_size": 4096,  "out_size": 8192 },
       { "op": "matmul_dwnproj_partial", "in0_size": 8192, "in1_size": 16384, "out_size": 8192 },
 
       { "op": "sync", "sync_id": 300 },
-      { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 400 }
     ],
 

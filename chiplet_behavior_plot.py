@@ -48,8 +48,7 @@ def pick_time_cols(df: pd.DataFrame) -> Tuple[str, str]:
 def normalize_op_name(op: str) -> str:
     op = (op or "").strip().lower()
     # Map common variants to a few buckets for coloring
-    # CCL collectives (e.g., ccl_allgather, ccl_allreduce)
-    if "ccl" in op:
+    if op.startswith("ccl"):
         return "ccl"
     if op.startswith("matmul") or op.startswith("gemm"):
         return "matmul"
@@ -121,14 +120,13 @@ def main() -> None:
     # Color scheme (op buckets)
     # Keep it simple and readable.
     colors: Dict[str, str] = {
+        "ccl": "tab:blue",
         "load": "tab:blue",
         "store": "tab:orange",
         "matmul": "tab:green",
         "softmax": "tab:purple",
         "sync": "tab:gray",
         "compute": "tab:green",
-        # Treat all CCL ops as a single op type for readability
-        "ccl": "tab:blue",
         "unknown": "red",
     }
 
@@ -196,7 +194,11 @@ def main() -> None:
     # If an extra lane exists for a shared interface, label it "Interface".
     # Heuristic: if the max core_id lane contains CCL ops, treat it as interface.
     max_id = max(cores) if cores else None
-    ccl_lanes = set(df.loc[df["op"].astype(str).str.lower().str.contains("ccl"), "core_id"].astype(int).tolist())
+    ccl_lanes = set(
+        df.loc[df["op"].astype(str).str.lower().str.contains("ccl"), "core_id"]
+        .astype(int)
+        .tolist()
+    )
 
     ylabels = []
     for c in cores:
@@ -212,14 +214,27 @@ def main() -> None:
     # No grid (matches your preference)
     ax.grid(False)
 
-    # Legend (only show buckets that appear)
+    # "Color table" of op types shown at the top of the figure.
+    # Only include buckets that actually appear in the CSV.
     present = set(normalize_op_name(str(x)) for x in df["op"].tolist())
     legend_handles = []
     for k in ["load", "ccl", "matmul", "softmax", "store", "sync", "unknown"]:
         if k in present:
-            legend_handles.append(Patch(facecolor=colors[k], edgecolor="black", label=k))
+            legend_handles.append(Patch(facecolor=colors.get(k, "gray"), edgecolor="black", label=k))
     if legend_handles:
-        ax.legend(handles=legend_handles, title="Op type", loc="upper right")
+        # Put the color table above the plot area.
+        # Using fig.legend keeps it aligned across both cores + interface.
+        fig.legend(
+            handles=legend_handles,
+            labels=[h.get_label() for h in legend_handles],
+            loc="upper center",
+            ncol=min(len(legend_handles), 7),
+            frameon=True,
+            title="Op type",
+            bbox_to_anchor=(0.5, 0.995),
+        )
+        # Reserve space for the top legend so it doesn't overlap the axes.
+        fig.subplots_adjust(top=0.88)
 
     # X-limits with padding
     xmin = float(df[start_col].min())
@@ -249,9 +264,4 @@ if __name__ == "__main__":
 
 def run_plot() -> None:
     """Backward-compatible entrypoint used by multicore_simulator.py."""
-    main()
-
-
-def run_plot() -> None:
-    """Back-compat entry point used by multicore_simulator.py."""
     main()
