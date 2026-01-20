@@ -210,7 +210,7 @@ def main() -> None:
     ax.set_xlabel(f"Time ({args.time_unit})")
     ax.set_ylabel("Core ID")
     ax.set_title(args.title)
-
+    
     # No grid (matches your preference)
     ax.grid(False)
 
@@ -228,8 +228,11 @@ def main() -> None:
             handles=legend_handles,
             labels=[h.get_label() for h in legend_handles],
             loc="upper center",
-            ncol=min(len(legend_handles), 7),
-            frameon=True,
+            #bbox_to_anchor=(0.5, 1.12),   # << move higher than title
+            ncol=len(legend_handles),
+            #ncol=min(len(legend_handles), 7),
+            frameon=False,
+            #frameon=True,
             title="Op type",
             bbox_to_anchor=(0.5, 0.995),
         )

@@ -90,13 +90,9 @@
     ],
 
     "interface": [
-
-      
       { "op": "sync", "sync_id": 100 },
       { "op": "ccl_allgather", "in0_size":  4096 },
       { "op": "sync", "sync_id": 200 },
-
-
 
       { "op": "sync", "sync_id": 300 },
       { "op": "ccl_allgather", "in0_size":  4096 },
